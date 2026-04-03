@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ritik Varshney — Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d0d10;
+    --bg2: #111115;
+    --bg3: #16161b;
+    --border: #222228;
+    --accent: #4ade80;
+    --accent2: #818cf8;
+    --text: #e2e2e8;
+    --muted: #71717a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #progress {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    z-index: 999; width: 0%;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5%;
+    background: rgba(13,13,16,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; color: var(--accent);
+    text-decoration: none; font-weight: 500;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+    padding: 8rem 5% 5rem;
+    border-bottom: 1px solid var(--border);
+    gap: 4rem;
+  }
+  .hero-left { flex: 1; min-width: 0; }
+  .hero-right {
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-photo-wrapper {
+    position: relative;
+    width: 280px; height: 340px;
+  }
+  .hero-photo-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    z-index: 0;
+  }
+  .hero-photo-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: var(--bg);
+    z-index: 1;
+  }
+  .hero-photo {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    border-radius: 14px;
+    display: block;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    margin-bottom: 1.8rem;
+  }
+  .hero-badge span {
+    width: 7px; height: 7px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  h1 {
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.03em; margin-bottom: 1rem; color: #fff;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: 1rem; color: var(--muted);
+    max-width: 520px; margin-bottom: 2.5rem; line-height: 1.75;
+  }
+  .hero-ctas { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none;
+    font-size: 0.85rem; font-weight: 600;
+    padding: 0.7rem 1.5rem; border-radius: 6px;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-fill { background: var(--accent); color: #0d0d10; }
+  .btn-out { border: 1px solid var(--border); color: var(--text); }
+  .btn-out:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .stat-num {
+    font-size: 1.8rem; font-weight: 700; color: #fff;
+    letter-spacing: -0.02em; line-height: 1; margin-bottom: 0.25rem;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+  /* SECTIONS */
+  section { padding: 5rem 5%; border-bottom: 1px solid var(--border); }
+  section:nth-child(even) { background: var(--bg2); }
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--accent);
+    letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    color: #fff; margin-bottom: 2.5rem;
+  }
+
+  /* SKILLS */
+  .skill-group { margin-bottom: 1.8rem; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group-title {
+    font-size: 0.72rem; font-family: 'JetBrains Mono', monospace;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: 0.75rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-size: 0.8rem; font-weight: 500;
+    padding: 0.35rem 0.85rem; border-radius: 4px;
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--text); transition: border-color 0.15s, color 0.15s; cursor: default;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid; grid-template-columns: 190px 1fr;
+    gap: 2rem; padding: 2rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+  .exp-meta { padding-top: 3px; }
+  .exp-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .exp-company { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+  .exp-location { font-size: 0.75rem; color: var(--muted); }
+  .current-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem; color: var(--accent);
+    border: 1px solid rgba(74,222,128,0.3);
+    padding: 0.2rem 0.5rem; border-radius: 3px;
+    margin-top: 0.5rem; letter-spacing: 0.08em;
+  }
+  .exp-role {
+    font-size: 1.15rem; font-weight: 700; color: #fff;
+    margin-bottom: 1rem; letter-spacing: -0.01em;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .exp-bullets li {
+    font-size: 0.875rem; color: var(--muted);
+    line-height: 1.65; padding-left: 1.1rem; position: relative;
+  }
+  .exp-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
+  .exp-bullets li strong { color: var(--text); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .chip {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    padding: 0.25rem 0.65rem; border-radius: 3px; border: 1px solid;
+  }
+  .chip-g { color: var(--accent); border-color: rgba(74,222,128,0.2); background: rgba(74,222,128,0.05); }
+  .chip-p { color: var(--accent2); border-color: rgba(129,140,248,0.2); background: rgba(129,140,248,0.05); }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .edu-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.5rem;
+    transition: border-color 0.15s;
+  }
+  .edu-card:hover { border-color: var(--accent2); }
+  .edu-type {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.12em; margin-bottom: 0.7rem;
+  }
+  .edu-degree { font-size: 0.95rem; font-weight: 600; color: #fff; margin-bottom: 0.35rem; }
+  .edu-inst { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.3rem; }
+  .edu-year { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent); }
+  .cert-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .cert-list li {
+    font-size: 0.85rem; color: var(--muted);
+    display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .cert-list li::before { content: '✓'; color: var(--accent); font-size: 0.75rem; margin-top: 2px; flex-shrink: 0; }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  .contact-email {
+    display: inline-block;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 700; color: #fff; text-decoration: none;
+    letter-spacing: -0.01em; margin: 1rem 0 2rem;
+    padding-bottom: 2px; border-bottom: 2px solid var(--accent);
+    transition: color 0.15s;
+  }
+  .contact-email:hover { color: var(--accent); }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    font-size: 0.82rem; font-weight: 500; color: var(--muted);
+    text-decoration: none; transition: color 0.15s;
+  }
+  .contact-link:hover { color: var(--text); }
+
+  footer {
+    padding: 1.5rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .hero { flex-direction: column-reverse; align-items: flex-start; gap: 2.5rem; }
+    .hero-photo-wrapper { width: 180px; height: 220px; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    footer { flex-direction: column; gap: 0.4rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <a href="#" class="nav-logo">ritik.dev</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><span></span>Available for opportunities</div>
+    <h1>Ritik <em>Varshney</em></h1>
+    <p class="hero-sub">Senior Software Engineer crafting high-performance web experiences. Focused on React, TypeScript, and GenAI integrations.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-fill">Get in Touch</a>
+      <a href="#experience" class="btn btn-out">View Experience</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3+</div><div class="stat-label">Years experience</div></div>
+      <div><div class="stat-num">+29 BPS</div><div class="stat-label">CVR lift at Lowe's</div></div>
+      <div><div class="stat-num">45%</div><div class="stat-label">Load time improvement</div></div>
+      <div><div class="stat-num">50+</div><div class="stat-label">Stakeholders served</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="skills">
+  <p class="section-tag">Skills</p>
+  <h2>Technical Stack</h2>
+  <div class="skill-group">
+    <div class="skill-group-title">Languages</div>
+    <div class="skill-tags">
+      <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">Node.js</span>
+    </div>
+  </div>
+  <div class="skill-group">
+    <div class="skill-group-title">Frameworks & Libraries</div>
+    <div class="skill-tags">
+      <span class="tag">React</span><span class="tag">Redux</span><span class="tag">Webpack</span><span class="tag">Jest</span><span class="tag">Playwright</span><span class="tag">RESTful APIs</span><span class="tag">Microfrontend</span>
+    </div>
+  </div>
+  <div class="skill-group">
+    <div class="skill-group-title">DevOps & Tooling</div>
+    <div class="skill-tags">
+      <span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">GitHub</span><span class="tag">Spinnaker</span><span class="tag">Grafana</span><span class="tag">Kibana</span><span class="tag">Postman</span>
+    </div>
+  </div>
+  <div class="skill-group">
+    <div class="skill-group-title">Emerging Tech</div>
+    <div class="skill-tags">
+      <span class="tag">MCP</span><span class="tag">GenAI</span><span class="tag">LLM APIs</span><span class="tag">OpenAI SDK</span><span class="tag">Cursor</span><span class="tag">Windsurf</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <p class="section-tag">Experience</p>
+  <h2>Where I've Worked</h2>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-period">Mar 2026 – Present</div>
+      <div class="exp-company">MakeMyTrip</div>
+      <div class="exp-location">Bangalore, India</div>
+      <div class="current-badge">CURRENT</div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">Senior Software Engineer II</div>
+      <ul class="exp-bullets">
+        <li>Led frontend development for a data platform dashboard used by <strong>50+ internal stakeholders</strong>, covering feature store, datasets, jobs & events.</li>
+        <li>Revamped legacy UI architecture, reducing code complexity by <strong>30%</strong> and improving developer onboarding speed.</li>
+        <li>Optimised performance with code-splitting, lazy loading & memoization — reducing initial load time by <strong>35–45%</strong>.</li>
+        <li>Designed <strong>10+ reusable UI components</strong> and data visualisation modules, accelerating feature delivery by 25%.</li>
+        <li>Integrated <strong>15+ APIs</strong> in collaboration with data engineering & backend teams.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip chip-g">30% less complexity</span>
+        <span class="chip chip-g">45% faster load</span>
+        <span class="chip chip-p">50+ stakeholders</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <div class="exp-period">Aug 2022 – Feb 2026</div>
+      <div class="exp-company">Lowe's India</div>
+      <div class="exp-location">Bangalore, India</div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-role">Software Engineer</div>
+      <ul class="exp-bullets">
+        <li>Integrated <strong>OpenAI ChatGPT SDK with MCP</strong> to build AI-powered experiences with real-time context sharing & dynamic UI responses.</li>
+        <li>Embedded <strong>Generative AI (LLM APIs)</strong> for AI chat, content generation & auto-suggestions.</li>
+        <li>Integrated Baymax EdgeWorker to push A/B logic to the edge, reducing page load time by <strong>5%</strong>.</li>
+        <li>Migrated legacy codebase to <strong>TypeScript</strong>, cutting runtime errors by 20%.</li>
+        <li>Improved <strong>lowes.com product detail page</strong> — lifting Desktop CVR by <strong>+29 BPS</strong>.</li>
+        <li>Boosted <strong>FCP by 20%</strong> via lazy loading & bundle optimisation; improved CLS & INP by 10%.</li>
+        <li>Built Jest unit test suites, increasing code coverage by <strong>20%</strong>.</li>
+      </ul>
+      <div class="chips">
+        <span class="chip chip-g">+29 BPS CVR lift</span>
+        <span class="chip chip-g">FCP +20%</span>
+        <span class="chip chip-p">MCP + GenAI</span>
+        <span class="chip chip-p">TypeScript migration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <p class="section-tag">Education & Certifications</p>
+  <h2>Academic Background</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-type">Degree</div>
+      <div class="edu-degree">B.Tech in Computer Science & Engineering</div>
+      <div class="edu-inst">Dr. A.P.J. Abdul Kalam Technical University</div>
+      <div class="edu-year">2018 – 2022</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-type">Certifications</div>
+      <ul class="cert-list">
+        <li>Data Structures & Algorithms — HackerRank (2020)</li>
+        <li>Git and GitHub — Coursera (2020)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-tag">Contact</p>
+  <h2>Let's Connect</h2>
+  <a href="mailto:ritikvarshney2014@gmail.com" class="contact-email">ritikvarshney2014@gmail.com</a>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/ritik005" target="_blank" class="contact-link">LinkedIn →</a>
+    <a href="tel:8791723358" class="contact-link">+91 8791723358</a>
+    <span class="contact-link">Bangalore, India</span>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Ritik Varshney</span>
+  <span>Senior Software Engineer · Bangalore</span>
+</footer>
+
+<script>
+  const prog = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    prog.style.width = pct + '%';
+  }, { passive: true });
+</script>
+</body>
+</html>
